@@ -14,3 +14,38 @@ Hi My name is Arnav Tiwari.
 ![](https://github-contributor-stats.vercel.app/api?username=ArNaVco&limit=5&theme=dark&combine_all_yearly_contributions=true)
 
 ---
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:6A00F4&height=200&section=header&text=Hey,%20I'm%20Arnav&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38" width="100%" />
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=A855F7&center=true&vCenter=true&width=500&lines=Frontend+Developer+%7C+React+%26+TypeScript;Building+Clean+UI+%26+Smooth+Animations;Always+Shipping+Something+New" alt="Typing SVG" />
+</a>
+name: Generate Snake
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # Runs every 12 hours
+  workflow_dispatch:       # Lets you run it manually from the Actions tab
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: generate github-contribution-grid-snake.svg
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: push to output branch
+        uses: crazy-max/ghaction-github-push@v1
+        with:
+          target_branch: output
+          build_dir: dist
+          
